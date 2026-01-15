@@ -27,16 +27,18 @@ local ap = nil
 
 local cfg = {
   address = 'archipelago.gg',
-  port = '38281',
+  port = '',  --aca tenes que poner el numero que te tira el port
   password = '',
-  slot = 'Player'
+  slot = 'Dante' --aca pones el nombre
 }
-if mod:HasData() then
-    local ok, data = pcall(json.decode, mod:LoadData())
-    if ok and type(data) == 'table' then
-        cfg = data
-    end
-end
+
+--esto para que no te sobreescriba la config automaticamente
+-- if mod:HasData() then
+--    local ok, data = pcall(json.decode, mod:LoadData())
+--    if ok and type(data) == 'table' then
+--        cfg = data
+--    end
+-- end  
 
 function mod:dbg(str)
     if DEBUG then
